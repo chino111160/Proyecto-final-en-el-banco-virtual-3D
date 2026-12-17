@@ -1,0 +1,26 @@
+Fase 6 · Paso 32 · Recorrido del dato del tanque · 17-12-2026
+
+Cambio: P1 (potenciómetro del tablero 1) de 20 % a 27 %, puesto hacia las 11:27:00.
+
+Eslabón                        Dónde           Antes      Después
+ChirpStack, objeto             su web          19,7 °C    26,5 °C  (FCnt 141, 11:27:55)
+Broker MQTT                    mosquitto_sub   19,7       26.5     (11:27:56)
+Node-RED                       tablero         19,7 °C    26,5 °C  (vuelto a mirar tras el ascendente de 11:28:56)
+
+El valor tardó unos 55 s en aparecer: el nodo envía cada 60 s y hay que esperar
+al siguiente ascendente. En el Paso 31 la presión llegó al tablero en segundos.
+
+El 0,0 °C de las 11:26:56 no es una medida del tanque: al recargar el portal los
+potenciómetros vuelven a 0. La regla R2 estaba desactivada en ese momento y se
+reactivó con P1 ya en 27 %.
+
+Comando (Terminal del PC): mosquitto_sub -h 192.168.1.50 -t 'planta/lorawan/#' -F '%I  %t  %p' -C 4 -W 90
+Capturas: F6_8 a F6_11. "Antes" del tablero: F6_1.
+
+Grabación del broker (hora UTC)
+  16:26:56 UTC  ChirpStack FCnt 140 temperatura 0.0 alarma_temp True
+  16:26:56 UTC  planta/lorawan/temperatura 0
+  16:27:56 UTC  ChirpStack FCnt 141 temperatura 26.5 alarma_temp False
+  16:27:56 UTC  planta/lorawan/temperatura 26.5
+  16:28:56 UTC  ChirpStack FCnt 142 temperatura 26.5 alarma_temp False
+  16:28:56 UTC  planta/lorawan/temperatura 26.5

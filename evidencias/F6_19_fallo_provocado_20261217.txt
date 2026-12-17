@@ -1,0 +1,63 @@
+Fase 6 · Paso 33 · Fallo provocado · 17-12-2026
+
+Fallo: se quita en el 3D el cable Ethernet entre el ESP32 PLC del tablero 2 y el
+puerto 1 del switch (clic en el puerto y clic en el vacio).
+
+Antes del fallo (11:36:33): presion 50 % = 512 cuentas, 5 bar, plc = true.
+
+Cronologia
+  11:36:58  cable fuera
+  11:37:09  la pasarela pone plc = false (11 s despues)
+  ~11:37:15 con el cable fuera se mueve la presion al 65 % (el PLC ya lee 2662 de 4095)
+  11:38:54  cable repuesto
+  11:38:58  la pasarela vuelve a plc = true (4 s despues)
+
+Que mostro cada uno
+  Donde             Sin cable                                 Al reponer
+  Pasarela "plc"    false; su registro repite                 true
+                    "Failed to connect" cada 2,5 s
+  UaExpert          512, calidad Good, sello 11:36:33         665, Good (11:38:53)
+  Broker            ningun mensaje nuevo de la bomba          presion 665 (11:38:53)
+  Tablero           5 bar, bomba parada, alarma normal,       6,5 bar (11:38:53)
+                    "Conectado (keepalive)", hora parada
+                    en 11:36:34. El lado del tanque siguio
+                    actualizandose (11:36:56).
+
+Conclusion
+  Solo la pasarela se dio cuenta. UaExpert y el tablero siguieron mostrando el
+  ultimo valor como si fuera bueno: la pasarela no cambia la calidad de las
+  variables a "Bad", y "Conectado" en el tablero solo indica que Node-RED llega
+  al servidor OPC UA, no que el PLC responda. La hora de "Bombeo" tampoco sirve
+  de pista: solo avanza cuando un valor cambia. No se creo ninguna solicitud.
+  Por eso despues se anadio al tablero el aviso "Enlace con el PLC" (F6_30).
+
+Nota sobre un primer intento (11:35:25 a 11:36:30)
+  No se usa como evidencia: al abrir el 3D los potenciometros habian vuelto a 0,
+  y con un 0 no se distingue un valor congelado de uno borrado. En ese intento la
+  pasarela tardo 12 s en marcar plc = false.
+
+Nota sobre el metodo
+  El 3D se abrio solo (http://localhost:8091) porque dentro del portal no
+  recibia los clics. Ahi, los potenciometros se pusieron con el mismo mensaje que
+  envia el portal al escribir en sus campos.
+
+Capturas: F6_13 (antes), F6_14 a F6_16 (sin cable), F6_17 y F6_18 (repuesto).
+
+Registro de la pasarela y del cable (hora local)
+  11:32:53 plc = True | cable del PLC 2: puesto
+  11:35:25 plc = True | cable del PLC 2: quitado
+  11:35:37 plc = False | cable del PLC 2: quitado
+  11:36:26 plc = False | cable del PLC 2: puesto
+  11:36:30 plc = True | cable del PLC 2: puesto
+  11:36:58 plc = True | cable del PLC 2: quitado
+  11:37:09 plc = False | cable del PLC 2: quitado
+  11:38:54 plc = False | cable del PLC 2: puesto
+  11:38:58 plc = True | cable del PLC 2: puesto
+
+Mensajes de planta/bombeo/presion (hora UTC)
+  2026-12-17T16:32:52+0000 planta/bombeo/presion 512
+  2026-12-17T16:33:02+0000 planta/bombeo/presion 0
+  2026-12-17T16:33:25+0000 planta/bombeo/presion 512
+  2026-12-17T16:34:45+0000 planta/bombeo/presion 0
+  2026-12-17T16:36:34+0000 planta/bombeo/presion 512
+  2026-12-17T16:38:53+0000 planta/bombeo/presion 665

@@ -1,0 +1,10 @@
+F4 - Paso 21 - Camino del tanque (17-12-2026)
+Flujo: mqtt in application/+/device/+/event/up (JSON) -> function funcion_nodered_l10.js -> mqtt out sin tema fijo.
+Funcion del curso sin cambios; topicos sin renombrar. Desplegado a las 09:20; primer envio recibido (ts_nodo en UTC):
+
+planta/lorawan/temperatura 19.7
+planta/lorawan/nivel 100
+planta/lorawan/alarma 1
+planta/lorawan/calidad {"rssi":-24,"snr":9.8,"medio":"LoRaWAN","ts_nodo":"2026-12-17T14:21:11.000Z"}
+
+alarma = 1 por el nivel al 100 % (puente de A1); la temperatura (19.7) esta en rango.

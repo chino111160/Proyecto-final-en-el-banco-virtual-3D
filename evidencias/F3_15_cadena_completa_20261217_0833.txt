@@ -1,0 +1,19 @@
+F3 - Paso 17 - La cadena de abajo arriba, con el mismo dato (17-12-2026, hora de Ecuador)
+El nodo se reinicio (recarga del mismo programa) para ver la union en vivo.
+La web de la pasarela y el monitor serie del banco muestran hora UTC (13:33 = 08:33).
+
+1) Monitor serie       : Union completada: sesion activa; TEMP 197 NIV 1000 ALM_T 0 ALM_N 1 TS 1797514391
+2) Pasarela            : 13:33:04 JoinRequest SF10/125, 904.3 MHz, 370.7 ms, RSSI -21, SNR 9.0
+                         13:33:10 JoinAccept  SF10/500, 924.5 MHz, 113.2 ms
+                         13:33:11 DataUp      SF9/125,  905.3 MHz, 205.8 ms, 22 B, RSSI -24, SNR 9.8, FCnt 0
+                         13:33:12 DataDown    SF9/500,  927.5 MHz (ordenes MAC de la red)
+3) ChirpStack          : join 08:33:04, DevAddr 01b1dd77; up 08:33:11 DR1 FCnt 0 FPort 1
+4) Broker (MQTT)       : temperatura 19.7, nivel 100.0, alarma_temp false, alarma_nivel true, ts_nodo 1797514391
+
+La trama de 9 B: 14 00c5 03e8 6b23e497
+  14       version 1, alarma de nivel activa, alarma de temperatura no
+  00c5     197  = 19.7 C
+  03e8     1000 = 100.0 %
+  6b23e497 1797514391 = 2026-12-17 13:33:11 UTC
+
+La alarma de nivel es siempre true en el proyecto por el puente de A1 (nivel 100 %).

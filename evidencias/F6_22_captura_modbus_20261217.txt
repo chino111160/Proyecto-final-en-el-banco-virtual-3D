@@ -1,0 +1,69 @@
+Fase 6 · Paso 34 · Captura de trafico · 17-12-2026
+
+CAPTURA PARA EL INFORME, hecha a mano en Wireshark en vivo (12:24:49 a 12:32:56)
+  Archivo: F6_25_captura_mbtcp_20261217.pcapng
+  Imagen:  F6_26_wireshark_en_vivo_mbtcp_20261217.png
+
+  Pasos en Wireshark
+    "Abrir Wireshark en vivo" (red LAN), boton Stop, filtro mbtcp, abrir
+    "Modbus" en una respuesta y File > Export Specified Packets > Displayed.
+    (No se usa Save: guardaria toda la grabacion, incluida la clave de Odoo.)
+
+  Que se ve
+    188 paquetes, todos Modbus TCP entre 192.168.1.64 (pasarela) y
+    192.168.1.20 (PLC). Funcion 3, registros 0 a 9. Register 0 = 665 (6,5 bar)
+    en todas las respuestas.
+
+CAPTURAS ANTERIORES (apoyo)
+
+Segunda captura, con "Abrir Wireshark en vivo" (red LAN), 12:17:36 a 12:18:32
+  Archivo: F6_23_captura_wireshark_20261217.pcapng
+  Imagen:  F6_24_wireshark_mbtcp_20261217.png (filtro mbtcp)
+
+  Como se hizo
+    Se instalo Wireshark 5.0.1 (winget, instalador oficial). La captura se abrio
+    con el mismo enlace que usa el boton del portal (tablerolab://wireshark/tab-lan).
+    Se detuvo, se guardaron solo los paquetes entre la pasarela y el PLC
+    (tcp.port==502) y se abrio ese archivo con el filtro mbtcp.
+    La grabacion temporal completa (623 paquetes) se borro: en esa red viaja la
+    clave de Odoo sin cifrar.
+
+  Que se ve
+    336 paquetes guardados: 224 Modbus TCP (con el filtro) y 112 de TCP.
+    En todas las respuestas el registro 0 vale 665 (6,5 bar).
+    En los bytes de la trama 20 (respuesta):
+      76 4f        transaccion 30287
+      00 00        protocolo 0 (Modbus)
+      00 17        longitud 23
+      01           unidad 1
+      03           funcion 3, leer registros
+      14           20 bytes de datos
+      02 99        registro 0 = 665
+
+Primera captura, sin Wireshark instalado (11:47:46 a 11:48:17)
+  Archivo: F6_20_captura_modbus_20261217.pcapng
+  Imagen:  F6_21_tramas_modbus_20261217.png (campos de la peticion y la respuesta)
+
+Como se hizo
+  Se grabaron 30 s de la red LAN con la captura del propio banco (la del boton
+  "Grabar 30 s y descargar .pcap") y se filtro con tshark:
+      tcp.port==502 && ip.addr==192.168.1.64 && ip.addr==192.168.1.20
+  La grabacion completa (383 paquetes) se borro: en esa red Node-RED envia a
+  Odoo la clave sin cifrar. El archivo guardado solo tiene Modbus y su TCP.
+
+Que se ve
+  180 paquetes: 120 Modbus TCP (60 peticiones y 60 respuestas) y 60 de TCP.
+  Cliente  192.168.1.64 (pasarela OPC UA)
+  Servidor 192.168.1.20 (ESP32 PLC del tablero 2), puerto 502
+  Unit ID 1, funcion 3 (leer registros), direccion 0, 10 registros
+  Una peticion cada 0,5 s
+
+  Trama                  Campos de la cabecera y los datos
+  Peticion (78 bytes)    Transaccion 26716, protocolo 0, longitud 6, unidad 1,
+                         funcion 3, direccion 0, cantidad 10
+  Respuesta (95 bytes)   Transaccion 26716, protocolo 0, longitud 23, unidad 1,
+                         funcion 3, 20 bytes de datos, registro 0 = 665 (6,5 bar),
+                         registros 1 a 9 = 0
+
+  El numero de transaccion es el mismo en la peticion y en su respuesta.
+  Modbus TCP no lleva cifrado ni clave: quien este en la red lee la presion.

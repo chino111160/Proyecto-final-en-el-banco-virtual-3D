@@ -1,0 +1,10 @@
+F4 - Compatibilidad de node-red-contrib-opcua 0.2.355 con el Node-RED 4.0.9 del banco (17-12-2026)
+Instalada sin errores: el plan alternativo (Modbus-Read) NO se usa; no hay penalizacion que declarar.
+
+Prueba de lectura desde una pestana temporal (creada y borrada despues),
+servidor opc.tcp://192.168.1.64:4841/banco/, sin seguridad, usuario anonimo:
+  09:11:20  ns=2;s=Bombeo.Presion      = 0      estado Good
+  09:11:22  ns=2;s=Bombeo.BombaMarcha  = false  estado Good
+  09:11:24  ns=2;s=Bombeo.Alarma       = false  estado Good
+  09:11:26  ns=2;s=Bombeo.Remote       = false  estado Good
+Presion 0 coincide con el potenciometro del tablero 2, que estaba en 0 (AI2 = 0).

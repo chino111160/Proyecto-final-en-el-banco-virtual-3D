@@ -1,0 +1,11 @@
+F5 - Paso 25 (17-12-2026)
+Modulo instalado: Mantenimiento (maintenance), base banco.
+Equipos (identificador = id= en la direccion de la ficha):
+  1  B-101 Bomba de impulsion   (regla R1)
+  2  TR-01 Tanque de reserva    (regla R2)
+Etapas (id, nombre, es de cierre):
+  1 Nueva solicitud  no
+  2 En proceso       no
+  3 Reparado         SI
+  4 Desechar         SI
+Nota: el menu 'Etapas de mantenimiento' solo aparece en modo desarrollador (?debug=1).

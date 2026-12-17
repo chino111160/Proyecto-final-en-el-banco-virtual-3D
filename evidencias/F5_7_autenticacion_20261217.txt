@@ -1,0 +1,6 @@
+F5 - Paso 26 - Autenticacion por la API (17-12-2026)
+Pestana Gestion: inject (una vez al arrancar) -> funcion 'cuerpo: common.login'
+  -> http request POST http://192.168.1.63:8069/jsonrpc -> funcion 'leer respuesta: uid'.
+Respuesta: uid = 2, guardado en el contexto del flujo (flow.uid).
+La clave de Odoo esta en un campo protegido de la pestana (ODOO_PASS, tipo credential):
+Node-RED la guarda cifrada en flows_cred.json y no sale en el flujo exportado.

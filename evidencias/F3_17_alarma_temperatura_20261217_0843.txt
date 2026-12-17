@@ -1,0 +1,11 @@
+F3 - Paso 18 - Alarma de temperatura por radio (17-12-2026, hora de Ecuador; el monitor serie va en UTC)
+08:42:11  envio anterior   : 13:42:11 Serial: TEMP 197  NIV 1000  ALM_T 0  ALM_N 1  TS 1797514931
+08:42:45  P1 del tablero 1 : girado del 20 % al 35 %  (A0 = 352 -> 34.4 C, umbral 30 C)
+08:43:11  envio siguiente  : 13:43:11 Serial: TEMP 344  NIV 1000  ALM_T 1  ALM_N 1  TS 1797514991
+          decodificado     : temperatura 34.4, nivel 100.0, alarma_temp True, alarma_nivel True, FCnt 10
+
+Clase A: el nodo no avisa al momento del giro; el cambio viaja en el envio programado siguiente
+(aqui 26 s despues; como maximo, el periodo de 60 s).
+
+'Comprobar mi solucion': 6 de 7. Falta solo la Parte V (Node-RED aun no publica
+planta/lorawan/temperatura), como anticipa la lamina 39.

@@ -1,0 +1,12 @@
+Fase 6 · Paso 31 · Recorrido del dato de la bomba · 17-12-2026
+
+Cambio: potenciómetro de presión (tablero 2) de 50 % a 65 %. Bomba parada.
+
+Eslabón                        Dónde      Antes (11:21)   Después (11:22)
+ESP32 PLC por Modbus TCP       mbpoll     512             665
+Pasarela OPC UA                UaExpert   512             665  (sello 11:22:24, Good)
+Node-RED                       tablero    5 bar           6,5 bar  (actualizado 11:22:25)
+
+Conversión: 0..1023 equivale a 0..10 bar; 665 x 10 / 1023 = 6,5 bar.
+Comando: mbpoll -m tcp -a 1 -0 -t 4 -r 0 -c 2 -1 192.168.1.20
+Capturas: antes F6_1 y F6_2; después F6_3 a F6_6.

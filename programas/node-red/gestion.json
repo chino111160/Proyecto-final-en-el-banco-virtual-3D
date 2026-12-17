@@ -1,0 +1,530 @@
+[
+  {
+    "id": "837afa491921c34f",
+    "type": "tab",
+    "label": "Gestión",
+    "disabled": false,
+    "info": "",
+    "env": [
+      {
+        "name": "ODOO_DB",
+        "value": "banco",
+        "type": "str"
+      },
+      {
+        "name": "ODOO_USER",
+        "value": "admin",
+        "type": "str"
+      },
+      {
+        "name": "ODOO_PASS",
+        "type": "cred"
+      }
+    ]
+  },
+  {
+    "id": "cfg_mqtt_banco",
+    "type": "mqtt-broker",
+    "name": "Broker del banco",
+    "broker": "192.168.1.50",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "ges_nota",
+    "type": "comment",
+    "z": "837afa491921c34f",
+    "name": "Paso 26 · Autenticación en Odoo por JSON-RPC (uid en el contexto del flujo)",
+    "info": "",
+    "x": 300,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "ges_inicio",
+    "type": "inject",
+    "z": "837afa491921c34f",
+    "name": "una vez al arrancar",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 120,
+    "wires": [
+      [
+        "ges_login"
+      ]
+    ]
+  },
+  {
+    "id": "ges_login",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "name": "cuerpo: common.login",
+    "func": "// Cuerpo JSON-RPC 2.0 para autenticarse en Odoo\nconst clave = env.get(\"ODOO_PASS\");\nif (!clave) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"falta la clave (propiedades de la pestaña)\" });\n    return null;\n}\nmsg.headers = { \"content-type\": \"application/json\" };\nmsg.payload = {\n    jsonrpc: \"2.0\",\n    method: \"call\",\n    params: { service: \"common\", method: \"login\", args: [env.get(\"ODOO_DB\"), env.get(\"ODOO_USER\"), clave] },\n    id: 1\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 120,
+    "wires": [
+      [
+        "ges_http_login"
+      ]
+    ]
+  },
+  {
+    "id": "ges_http_login",
+    "type": "http request",
+    "z": "837afa491921c34f",
+    "name": "Odoo /jsonrpc",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://192.168.1.63:8069/jsonrpc",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 590,
+    "y": 120,
+    "wires": [
+      [
+        "ges_uid"
+      ]
+    ]
+  },
+  {
+    "id": "ges_uid",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "name": "leer respuesta: uid",
+    "func": "// result trae el uid; si las credenciales fallan, Odoo devuelve false\nconst r = msg.payload || {};\nif (typeof r.result === \"number\") {\n    flow.set(\"uid\", r.result);\n    node.status({ fill: \"green\", shape: \"dot\", text: \"autenticado, uid \" + r.result });\n    msg.payload = { uid: r.result };\n    return msg;\n}\nflow.set(\"uid\", undefined);\nconst causa = r.error ? ((r.error.data && r.error.data.message) || r.error.message)\n                      : \"usuario o clave incorrectos\";\nnode.status({ fill: \"red\", shape: \"ring\", text: \"sin autenticar\" });\nnode.error(\"Odoo no autenticó: \" + causa, msg);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 800,
+    "y": 120,
+    "wires": [
+      [
+        "ges_uid_debug"
+      ]
+    ]
+  },
+  {
+    "id": "ges_uid_debug",
+    "type": "debug",
+    "z": "837afa491921c34f",
+    "name": "uid",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1000,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "ges_nota_man",
+    "type": "comment",
+    "z": "837afa491921c34f",
+    "x": 300,
+    "y": 200,
+    "name": "Pasos 27 y 28 · Solicitud: primero search_count (¿hay una abierta?), después create",
+    "info": "",
+    "wires": []
+  },
+  {
+    "id": "ges_man",
+    "type": "inject",
+    "z": "837afa491921c34f",
+    "x": 130,
+    "y": 260,
+    "name": "prueba manual B-101",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"equipment_id\": 1, \"priority\": \"3\", \"name\": \"Prueba manual: presión alta en B-101 (8,2 bar)\", \"description\": \"Paso 27. Solicitud de prueba creada a mano desde Node-RED por JSON-RPC. Valor de ejemplo: 8,2 bar.\"}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "ges_contar"
+      ]
+    ]
+  },
+  {
+    "id": "ges_crear",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "x": 350,
+    "y": 350,
+    "name": "cuerpo: crear solicitud",
+    "func": "// msg.payload = { equipment_id, priority, name, description }\nconst uid = flow.get(\"uid\");\nif (!uid) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"sin uid: falta autenticar\" });\n    return null;\n}\nmsg.solicitud = msg.payload;\nconst campos = {\n    name: msg.solicitud.name,\n    equipment_id: msg.solicitud.equipment_id,\n    maintenance_type: \"corrective\",\n    priority: String(msg.solicitud.priority),      // cadena '0'..'3', no entero\n    description: msg.solicitud.description\n};\nmsg.headers = { \"content-type\": \"application/json\" };\nmsg.payload = {\n    jsonrpc: \"2.0\",\n    method: \"call\",\n    params: { service: \"object\", method: \"execute_kw\",\n              args: [env.get(\"ODOO_DB\"), uid, env.get(\"ODOO_PASS\"), \"maintenance.request\", \"create\", [campos]] },\n    id: 2\n};\nnode.status({ text: \"creando: \" + campos.name });\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ges_http_crear"
+      ]
+    ]
+  },
+  {
+    "id": "ges_http_crear",
+    "type": "http request",
+    "z": "837afa491921c34f",
+    "x": 620,
+    "y": 350,
+    "name": "Odoo /jsonrpc (create)",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://192.168.1.63:8069/jsonrpc",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "wires": [
+      [
+        "ges_leer"
+      ]
+    ]
+  },
+  {
+    "id": "ges_leer",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "x": 870,
+    "y": 350,
+    "name": "leer respuesta: id",
+    "func": "// result = identificador de la solicitud creada; si falla llega r.error\nconst r = msg.payload || {};\nif (typeof r.result === \"number\") {\n    node.status({ fill: \"green\", shape: \"dot\", text: \"solicitud \" + r.result + \" creada\" });\n    msg.payload = Object.assign({ id: r.result }, msg.solicitud);\n    return msg;\n}\nconst causa = r.error ? ((r.error.data && r.error.data.message) || r.error.message) : \"respuesta inesperada\";\nnode.status({ fill: \"red\", shape: \"ring\", text: \"Odoo rechazó la solicitud\" });\nnode.error(\"No se creó la solicitud: \" + causa, msg);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ges_crear_debug",
+        "ges_aviso"
+      ]
+    ]
+  },
+  {
+    "id": "ges_crear_debug",
+    "type": "debug",
+    "z": "837afa491921c34f",
+    "x": 1070,
+    "y": 350,
+    "name": "solicitud creada",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "wires": []
+  },
+  {
+    "id": "ges_contar",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "x": 350,
+    "y": 260,
+    "name": "cuerpo: contar abiertas",
+    "func": "// msg.payload = { equipment_id, priority, name, description }\nconst uid = flow.get(\"uid\");\nif (!uid) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"sin uid: falta autenticar\" });\n    return null;\n}\nmsg.solicitud = msg.payload;\nconst dominio = [\n    [\"equipment_id\", \"=\", msg.solicitud.equipment_id],\n    [\"stage_id.done\", \"=\", false]                  // etapa que NO es de cierre\n];\nmsg.headers = { \"content-type\": \"application/json\" };\nmsg.payload = {\n    jsonrpc: \"2.0\",\n    method: \"call\",\n    params: { service: \"object\", method: \"execute_kw\",\n              args: [env.get(\"ODOO_DB\"), uid, env.get(\"ODOO_PASS\"), \"maintenance.request\", \"search_count\", [dominio]] },\n    id: 3\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ges_http_contar"
+      ]
+    ]
+  },
+  {
+    "id": "ges_http_contar",
+    "type": "http request",
+    "z": "837afa491921c34f",
+    "x": 620,
+    "y": 260,
+    "name": "Odoo /jsonrpc (search_count)",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://192.168.1.63:8069/jsonrpc",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "wires": [
+      [
+        "ges_decidir"
+      ]
+    ]
+  },
+  {
+    "id": "ges_decidir",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "x": 870,
+    "y": 260,
+    "name": "¿hay una abierta?",
+    "func": "// salida 1: crear · salida 2: ya hay una abierta, no se crea\nconst r = msg.payload || {};\nif (typeof r.result !== \"number\") {\n    const causa = r.error ? ((r.error.data && r.error.data.message) || r.error.message) : \"respuesta inesperada\";\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Odoo rechazó la consulta\" });\n    node.error(\"No se pudo consultar: \" + causa, msg);\n    return null;                                   // ante la duda, no se crea\n}\nconst eq = msg.solicitud.equipment_id;\nif (r.result > 0) {\n    node.status({ fill: \"yellow\", shape: \"dot\", text: \"equipo \" + eq + \": \" + r.result + \" abierta(s), no se crea\" });\n    msg.payload = { creada: false, equipment_id: eq, abiertas: r.result };\n    return [null, msg];\n}\nnode.status({ fill: \"green\", shape: \"dot\", text: \"equipo \" + eq + \": sin abiertas, se crea\" });\nmsg.payload = msg.solicitud;\nreturn [msg, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ges_crear"
+      ],
+      [
+        "ges_omitida_debug"
+      ]
+    ]
+  },
+  {
+    "id": "ges_omitida_debug",
+    "type": "debug",
+    "z": "837afa491921c34f",
+    "x": 1070,
+    "y": 220,
+    "name": "no se crea",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "wires": []
+  },
+  {
+    "id": "ges_nota_reglas",
+    "type": "comment",
+    "z": "837afa491921c34f",
+    "x": 390,
+    "y": 440,
+    "name": "Paso 29 · R1: Alarma true 10 s seguidos → B-101, prioridad 3 · R2: alarma_temp → TR-01, prioridad 2",
+    "info": "",
+    "wires": []
+  },
+  {
+    "id": "ges_li_r1",
+    "type": "link in",
+    "z": "837afa491921c34f",
+    "x": 100,
+    "y": 500,
+    "name": "de Supervisión: OPC UA",
+    "links": [
+      "sup_lo_r1"
+    ],
+    "wires": [
+      [
+        "ges_r1_filtro"
+      ]
+    ]
+  },
+  {
+    "id": "ges_r1_filtro",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "x": 260,
+    "y": 500,
+    "name": "R1 · mirar Alarma",
+    "func": "// Llega de la suscripción OPC UA de «Supervisión»\nif (msg.topic === \"ns=2;s=Bombeo.Presion\") {\n    const v = Number(msg.payload);\n    context.set(\"ultima\", v);\n    if (context.get(\"activa\")) {\n        context.set(\"pico\", Math.max(context.get(\"pico\") || 0, v));\n        flow.set(\"r1_pico\", context.get(\"pico\"));\n    }\n    return null;\n}\nif (msg.topic !== \"ns=2;s=Bombeo.Alarma\") return null;\nconst activa = msg.payload === true || msg.payload === \"true\";\ncontext.set(\"activa\", activa);\nif (activa) {\n    context.set(\"pico\", context.get(\"ultima\") || 0);\n    flow.set(\"r1_pico\", context.get(\"pico\"));\n}\nnode.status({ fill: activa ? \"red\" : \"green\", shape: \"dot\", text: \"Alarma \" + (activa ? \"true: contando 10 s\" : \"false\") });\nreturn { payload: activa };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ges_r1_espera"
+      ]
+    ]
+  },
+  {
+    "id": "ges_r1_espera",
+    "type": "trigger",
+    "z": "837afa491921c34f",
+    "x": 500,
+    "y": 500,
+    "name": "10 s seguidos en true",
+    "op1": "",
+    "op2": "",
+    "op1type": "nul",
+    "op2type": "pay",
+    "duration": "10",
+    "extend": false,
+    "overrideDelay": false,
+    "units": "s",
+    "reset": "false",
+    "bytopic": "all",
+    "topic": "topic",
+    "outputs": 1,
+    "wires": [
+      [
+        "ges_r1_armar"
+      ]
+    ]
+  },
+  {
+    "id": "ges_r1_armar",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "x": 750,
+    "y": 500,
+    "name": "R1 · solicitud B-101",
+    "func": "const bar = (Math.round((flow.get(\"r1_pico\") || 0) * 100 / 1023) / 10).toFixed(1).replace(\".\", \",\");\nmsg.payload = {\n    equipment_id: 1,                       // B-101\n    priority: \"3\",\n    name: \"R1 · Alarma de presión en B-101: \" + bar + \" bar, más de 10 s\",\n    description: \"Regla R1. Bombeo.Alarma en true durante 10 s seguidos (suscripción OPC UA). Presión máxima observada: \" + bar + \" bar.\"\n};\nnode.status({ text: \"10 s cumplidos: \" + bar + \" bar\" });\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ges_contar"
+      ]
+    ]
+  },
+  {
+    "id": "ges_li_r2",
+    "type": "link in",
+    "z": "837afa491921c34f",
+    "x": 100,
+    "y": 580,
+    "name": "de Supervisión: LoRaWAN",
+    "links": [
+      "sup_lo_r2"
+    ],
+    "wires": [
+      [
+        "ges_r2_armar"
+      ]
+    ]
+  },
+  {
+    "id": "ges_r2_armar",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "x": 260,
+    "y": 580,
+    "name": "R2 · solicitud TR-01",
+    "func": "const t = Number(msg.payload.object.temperatura).toFixed(1).replace(\".\", \",\");\nmsg.payload = {\n    equipment_id: 2,                       // TR-01\n    priority: \"2\",\n    name: \"R2 · Temperatura fuera de rango en TR-01: \" + t + \" °C\",\n    description: \"Regla R2. Ascendente LoRaWAN con alarma_temp en true (rango normal de 5 a 30 °C). Temperatura: \" + t + \" °C.\"\n};\nnode.status({ text: \"alarma_temp: \" + t + \" °C\" });\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ges_contar"
+      ]
+    ]
+  },
+  {
+    "id": "ges_aviso",
+    "type": "function",
+    "z": "837afa491921c34f",
+    "x": 1070,
+    "y": 420,
+    "name": "aviso al ERP",
+    "func": "// Identificador y motivo de cada solicitud creada -> planta/erp/solicitud\nconst s = msg.payload;\nconst d = new Date(), p = n => String(n).padStart(2, \"0\");\nreturn {\n    topic: \"planta/erp/solicitud\",\n    retain: true,\n    payload: { id: s.id, equipo: s.equipment_id === 1 ? \"B-101\" : \"TR-01\", motivo: s.name,\n               prioridad: s.priority, hora: p(d.getHours()) + \":\" + p(d.getMinutes()) + \":\" + p(d.getSeconds()) }\n};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ges_mqtt_erp"
+      ]
+    ]
+  },
+  {
+    "id": "ges_mqtt_erp",
+    "type": "mqtt out",
+    "z": "837afa491921c34f",
+    "x": 1090,
+    "y": 490,
+    "name": "planta/erp/solicitud",
+    "topic": "",
+    "qos": "0",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "cfg_mqtt_banco",
+    "wires": []
+  }
+]

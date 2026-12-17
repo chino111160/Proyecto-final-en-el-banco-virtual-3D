@@ -1,0 +1,13 @@
+F5 - Paso 29 - Reglas R1 y R2 (17-12-2026)
+R1: suscripcion OPC UA (Supervision) -> Gestion: mirar Alarma -> disparo con 10 s seguidos en true
+    (se cancela si vuelve a false) -> solicitud B-101, prioridad '3', con la presion maxima observada.
+R2: switch tras el mqtt in de LoRaWAN (object.alarma_temp es true) -> solicitud TR-01, prioridad '2'.
+Ambas pasan por search_count -> create. Cada creada se publica en planta/erp/solicitud (retenida)
+y el grupo ERP del tablero muestra numero, motivo y hora.
+
+Probado:
+  R1 real: orden de marcha (reg4=1) y presion 870 (8,5 bar) a las 10:59:41 -> Alarma true;
+     tras 10 s llego a la consulta: 1 abierta en B-101 -> no se creo. Rearme con reg5=0 a 512.
+  R2: un ascendente normal (19,7 C, 11:00:56) no crea nada.
+  Grupo ERP: se probo publicando a mano (mosquitto_pub, sin retener) los datos de la solicitud 1.
+Sin probar todavia: crear desde una regla y el aviso automatico a planta/erp/solicitud (Paso 30).

@@ -1,0 +1,92 @@
+% Pirámide CIM del sistema propio (Paso 35). Compilar: pdflatex piramide_CIM.tex
+% Autor: Efraín Alvarado · 17-12-2026. Direcciones leídas del banco con docker inspect.
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\definecolor{n4}{HTML}{EDE3F5}\definecolor{n3}{HTML}{DCEAFB}\definecolor{n2}{HTML}{DDF2E3}
+\definecolor{n1}{HTML}{FFF0D5}\definecolor{n0}{HTML}{F0F0F0}
+\definecolor{real}{HTML}{1B7F3B}\definecolor{emu}{HTML}{B45F06}\definecolor{calc}{HTML}{6A3D9A}
+
+\newcommand{\R}{\textcolor{real}{\bfseries [R]}}
+\newcommand{\E}{\textcolor{emu}{\bfseries [E]}}
+\newcommand{\C}{\textcolor{calc}{\bfseries [C]}}
+\newcommand{\ip}[1]{\texttt{\scriptsize #1}}
+
+% #1 nombre, #2 color, #3 ancho en cm, #4 título, #5 elementos, #6 decisión
+\newcommand{\nivel}[6]{%
+  \node[draw=black!55, fill=#2, rounded corners=3pt, text width=#3cm, inner sep=6pt, align=left,
+        font=\footnotesize] (#1) at (0,\y) {%
+    {\bfseries\small #4}\\[2pt]
+    #5\\[3pt]
+    {\bfseries Decide:} \itshape #6};}
+
+\newcommand{\frontera}[3]{% #1 arriba, #2 abajo, #3 protocolo
+  \draw[<->, very thick, black!70] (#1.south) -- (#2.north);
+  \node[font=\scriptsize\bfseries, anchor=west, inner sep=3pt] at ($(#1.south)!0.5!(#2.north)+(0.25,0)$) {#3};}
+
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[node distance=0.9cm]
+
+\def\y{0}
+\nivel{erp}{n4}{11.6}{Nivel 4 · ERP \hfill horas a días}{%
+  Odoo 17, módulo Mantenimiento: equipos B-101 y TR-01 y sus solicitudes \R\\
+  \ip{l11-odoo · 192.168.1.63:8069} (en el PC \ip{localhost:8069}); base \ip{l11-odoo-db} \R}
+  {quién y cuándo atiende el mantenimiento, y cuándo se da por cerrado.}
+
+\node[draw=black!55, fill=n3, rounded corners=3pt, text width=13cm, inner sep=6pt, align=left,
+      font=\footnotesize, below=of erp] (mes) {%
+  {\bfseries\small Nivel 3 · MES \hfill segundos a minutos}\\[2pt]
+  Node-RED, pestaña «Gestión»: reglas R1 y R2, sin duplicados \R\\
+  \ip{tab-nodered · 192.168.1.60:1880} (en el PC \ip{localhost:1890})\\[3pt]
+  {\bfseries Decide:} \itshape si una alarma de 10 s o una temperatura fuera de 5--30\,°C merece una solicitud nueva.};
+
+\node[draw=black!55, fill=n2, rounded corners=3pt, text width=14.6cm, inner sep=6pt, align=left,
+      font=\footnotesize, below=1.1cm of mes] (sup) {%
+  {\bfseries\small Nivel 2 · SUPERVISIÓN \hfill segundos}\\[2pt]
+  Node-RED, pestaña «Supervisión» y tablero \R\ \ip{192.168.1.60:1880}\\
+  Pasarela Modbus--OPC UA \R\ \ip{l13-opcua · 192.168.1.64:4841} (estado \ip{:8096})\\
+  UaExpert, cliente de ingeniería \R\ \ip{PC · opc.tcp://localhost:4841/banco/}\\
+  Broker Mosquitto \R\ \ip{tab-broker · 192.168.1.50:1883}\\
+  ChirpStack \R\ \ip{l10-chirpstack · 192.168.1.81:8080} (en el PC \ip{:8089})\\
+  Puente Semtech \R\ \ip{l10-gateway-bridge · 192.168.1.80:1700/udp}\\
+  Pasarela LoRaWAN \E\ \ip{tab-lora · 192.168.1.70}\\[3pt]
+  {\bfseries Decide:} \itshape el operador arranca, para o rearma la bomba (solo con Remote) y atiende los avisos.};
+
+\node[draw=black!55, fill=n1, rounded corners=3pt, text width=15.6cm, inner sep=6pt, align=left,
+      font=\footnotesize, below=1.1cm of sup] (ctl) {%
+  {\bfseries\small Nivel 1 · CONTROL \hfill milisegundos}\\[2pt]
+  PLC de bombeo EB-01, servidor Modbus TCP \E\ \ip{tab2-esp32plc · 192.168.1.20:502}, unidad 1\\
+  Nodo LoRaWAN del tanque (RN2903, clase A, envía cada 60\,s) \E\ \ip{tab1-esp32plc · sin IP}\\
+  Esclavo Modbus RTU del tanque \E\ \ip{tab1-controllino · RS-485, dirección 1, 19200 8N1}\\[3pt]
+  {\bfseries Decide:} \itshape el PLC para la bomba y enclava la alarma a 8,0\,bar; solo rearma bajo 7,0\,bar.};
+
+\node[draw=black!55, fill=n0, rounded corners=3pt, text width=16.6cm, inner sep=6pt, align=left,
+      font=\footnotesize, below=of ctl] (campo) {%
+  {\bfseries\small Nivel 0 · CAMPO \hfill milisegundos}\\[2pt]
+  Tablero 2 (EB-01): potenciómetro de presión en I0.7 (0--10\,bar) y relé REL-A de la bomba B-101 \E\\
+  Tablero 1 (TR-01): potenciómetro de temperatura en A0 y puente de nivel en A1 \E\\[3pt]
+  {\bfseries Decide:} \itshape nada: mide y actúa.};
+
+\frontera{erp}{mes}{HTTP + JSON-RPC, TCP 8069 \R}
+\frontera{mes}{sup}{OPC UA (suscripción), TCP 4841 · MQTT, TCP 1883 \R}
+\frontera{sup}{ctl}{Modbus TCP 502 \R\quad · \quad LoRaWAN US915 por radio \C\ y Semtech UDP 1700 \R}
+\frontera{ctl}{campo}{Señales analógicas y de relé (E/S) \E}
+
+\draw[red, line width=1.4pt, dashed] ($(mes.south west)+(-1.6,-0.28)$) -- ($(mes.south east)+(1.6,-0.28)$);
+\node[red, font=\bfseries\scriptsize, anchor=south west] at ($(mes.south west)+(-1.6,-0.24)$) {ZONA IT};
+\node[red, font=\bfseries\scriptsize, anchor=north west] at ($(mes.south west)+(-1.6,-0.32)$) {ZONA OT};
+
+\node[font=\scriptsize, below=0.25cm of campo, align=center, text width=16.6cm] {%
+  \R\ real: software y protocolo de verdad \qquad \E\ emulado: ejecuta su programa, sin equipo físico
+  \qquad \C\ calculado: sale de un modelo (la calidad del enlace de radio)\\
+  Red del banco 192.168.1.0/24. Node-RED está a los dos lados: su tablero es supervisión y sus reglas, gestión.};
+
+\node[font=\bfseries, above=0.25cm of erp] {Pirámide CIM del sistema «Del campo al ERP»};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+# F2 · Paso 9 · 16-12-2026 23:43:18 (hora de Ecuador)
+Editado tablero/run/pc/L13/modelo.json (copia en programas/opcua/modelo.json). La pasarela aun no se ha reiniciado (Paso 10).
+
+{
+  "objeto": "Bombeo",
+  "nodeid": "texto",
+  "interbloqueo": "Remote",
+  "variables": [
+    {"nombre": "Presion",     "tipo": "UInt16",  "registro": 0, "escribible": false},
+    {"nombre": "BombaMarcha", "tipo": "Boolean", "registro": 1, "escribible": false},
+    {"nombre": "Bomba",       "tipo": "Boolean", "registro": 4, "escribible": true},
+    {"nombre": "Alarma",      "tipo": "Boolean", "registro": 5, "escribible": true},
+    {"nombre": "Remote",      "tipo": "Boolean",                "escribible": true, "valor": false}
+  ]
+}

@@ -1,0 +1,11 @@
+# F1 · Paso 8 · 16-12-2026 23:34:39 (hora de Ecuador)
+
+## Lecturas con mbpoll desde la Terminal del PC (192.168.1.100) a 192.168.1.20
+23:33:30 reposo      reg0=512 reg1=0 reg4=0 reg5=0 (resto 0)
+23:33:39 marcha      reg0=512 reg1=1 reg4=1 reg5=0
+23:33:53 85 % perilla reg0=870 reg1=0 reg4=0 reg5=1
+
+## Banco (rele = [bomba, baliza]) y monitor serie (horas en UTC)
+rele = [0, 1]
+04:30:21 Serial: Servidor Modbus TCP en 192.168.1.20
+04:33:49 Serial: DISPARO por sobrepresion: 870

@@ -1,0 +1,14 @@
+# F1 · Punto de verificacion · 16-12-2026 23:38:21 (hora de Ecuador)
+hora      perilla reg0 reg1 reg4 reg5  accion
+23:33:30  50 %    512  0    0    0    reposo (10 registros sin excepcion)
+23:33:39  50 %    512  1    1    0    escribo 1 en reg4
+23:33:53  85 %    870  0    0    1    disparo, REL-B encendido
+23:37:39  75 %    767  0    0    1    escribo 0 en reg5: se mantiene (>=716)
+23:37:54  60 %    614  0    0    1    bajo 716 sin escribir: se mantiene
+23:37:58  60 %    614  0    0    0    escribo 0 en reg5: rearmada
+
+## Lectura final y monitor serie (horas en UTC)
+[0]:512 [1]:0 [2]:0 [3]:0 [4]:0 [5]:0 [6]:0 [7]:0 [8]:0 [9]:0 
+rele [bomba, baliza] = [0, 0]
+04:33:49 Serial: DISPARO por sobrepresion: 870
+04:37:57 Serial: Alarma rearmada, presion 614

@@ -1,0 +1,7 @@
+F3 - Paso 14 - Comprobacion del tablero 1 (17-12-2026 08:04, hora de Ecuador)
+Antena 915 MHz: atornillada en el SMA LORA del ESP32 PLC 1 (registro del equipo 12:58:20, reloj UTC = 07:58 de Ecuador)
+Posicion del nodo LoRa: P1 (sin dano)
+P1 del modulo -> A0 del Controllino 1; rojo a bornera +24V; negro a bornera 0V
+Puente en A1: lectura 1023
+A0 sigue a la perilla T1:  55 % -> 551 ;  30 % -> 302 ;  20 % -> 202 cuentas
+Perilla T1 dejada en 20 %. 'Preparar el tablero' no se volvio a pulsar.

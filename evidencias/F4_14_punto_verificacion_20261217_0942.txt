@@ -1,0 +1,12 @@
+F4 - Punto de verificacion (17-12-2026, hora de Ecuador)
+Autocorrector: 7 de 7 (09:38).
+
+Prueba: T1 20->25 % y T2 50->65 % a la vez, justo despues del envio de las 09:40:12.
+  09:40:18  presion 6.5 bar (camino OPC UA)            temperatura 19.7 (aun la de 09:40:12)
+  09:41:12  temperatura 24.6 (llega el envio LoRaWAN)
+La presion tardo segundos; la temperatura, hasta el envio siguiente (periodo 60 s).
+
+Que debe mostrar:
+  1) Autocorrector 7/7      : F4_11_comprobar_7de7_20261217_0938.png
+  2) Tablero con tres grupos: F4_12 (09:40) y F4_13 (09:41)
+  3) Flujo exportado        : programas/node-red/supervision.json

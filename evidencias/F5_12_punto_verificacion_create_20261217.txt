@@ -1,0 +1,5 @@
+F5 - Punto de verificacion tras el Paso 27 (17-12-2026)
+La solicitud 1 esta en el Kanban, en la primera etapa, con equipo B-101, prioridad 3 y el texto enviado.
+La llamada create desde el Node-RED del banco funciona: Odoo no devolvio error.
+(La guia indica que el docente no habia comprobado este punto.)
+Evidencias: F5_9 (Kanban), F5_10 (ficha), F5_8 (respuesta en Node-RED).

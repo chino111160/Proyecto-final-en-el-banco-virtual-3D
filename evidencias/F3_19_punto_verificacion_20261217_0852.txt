@@ -1,0 +1,12 @@
+F3 - Punto de verificacion (17-12-2026, hora de Ecuador)
+Autocorrector de la practica L10: 6 de 7 en verde (08:43). La septima (Parte V, Node-RED) es de la Fase 4.
+
+Interferencia de Odoo y de la pasarela OPC UA (sin comprobar por el docente): NO se observo.
+  En marcha durante la comprobacion: l11-odoo y l11-odoo-db (desde 16-12 23:08),
+  l13-opcua (desde 16-12 23:45, estado ok, plc true). Ninguna casilla fallo; no hizo falta detenerlos.
+  No se repitio con las pilas detenidas: las seis casillas esperadas ya pasaron con ellas activas.
+
+Que debe mostrar:
+  1) Autocorrector              : F3_16_comprobar_6de7_20261217_0843.png
+  2) Pasarela, 3+ ascendentes   : F3_11_web_pasarela_tramas_20261217_0833.png
+  3) mosquitto_sub normal/alarma: F3_18_mosquitto_normal_y_alarma_20261217_0851.png

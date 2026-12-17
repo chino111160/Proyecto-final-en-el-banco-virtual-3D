@@ -1,0 +1,15 @@
+# F1 · Paso 5 · 16-12-2026 23:22:26 (hora de Ecuador)
+
+## Cables de red y USB del tablero 2
+t2.esp32plc.eth <-> t2.switch.p1
+pc.eth <-> t2.switch.p2
+t2.esp32plc.usb <-> pc.usb3
+
+## Hilos de la perilla (en el 3D)
+t2.esp32plc.pot.senal <-> t2.esp32plc.jack.AI2 (borne I0.7)
+t2.esp32plc.pot.vcc <-> t2.esp32plc.jack.5V
+t2.esp32plc.pot.gnd <-> t2.esp32plc.jack.GND
+
+## Interruptores: t2.switch, t2.esp32plc y t2.fuente encendidos
+
+## Comprobacion: perilla T2 al 50 % -> entrada I0.7 del PLC 2 = 2048 de 4095

@@ -1,0 +1,1092 @@
+[
+  {
+    "id": "6b41b07fb56120c7",
+    "type": "tab",
+    "label": "Supervisión",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "cfg_opcua_bombeo",
+    "type": "OpcUa-Endpoint",
+    "endpoint": "opc.tcp://192.168.1.64:4841/banco/",
+    "secpol": "None",
+    "secmode": "None",
+    "none": true,
+    "login": false,
+    "usercert": false,
+    "usercertificate": "",
+    "userprivatekey": ""
+  },
+  {
+    "id": "cfg_mqtt_banco",
+    "type": "mqtt-broker",
+    "name": "Broker del banco",
+    "broker": "192.168.1.50",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "ui_base",
+    "type": "ui-base",
+    "name": "Planta",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true
+  },
+  {
+    "id": "ui_tema",
+    "type": "ui-theme",
+    "name": "Banco",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#002855",
+      "bgPage": "#eeeeee",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cccccc"
+    },
+    "sizes": {
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "8px",
+      "density": "default"
+    }
+  },
+  {
+    "id": "ui_pagina",
+    "type": "ui-page",
+    "name": "Del campo al ERP",
+    "ui": "ui_base",
+    "path": "/planta",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "ui_tema",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "12"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": true,
+    "disabled": false
+  },
+  {
+    "id": "ui_g_bombeo",
+    "type": "ui-group",
+    "name": "Bombeo",
+    "page": "ui_pagina",
+    "width": "4",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "ui_g_tanque",
+    "type": "ui-group",
+    "name": "Tanque",
+    "page": "ui_pagina",
+    "width": "4",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "ui_g_erp",
+    "type": "ui-group",
+    "name": "ERP",
+    "page": "ui_pagina",
+    "width": "4",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "sup_nota",
+    "type": "comment",
+    "z": "6b41b07fb56120c7",
+    "name": "Camino de la bomba: PLC -> OPC UA (suscripción) -> MQTT planta/bombeo/",
+    "info": "planta/bombeo/presion (0-1023), bomba (BombaMarcha), orden (Bomba), alarma.",
+    "x": 300,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "sup_inicio",
+    "type": "inject",
+    "z": "6b41b07fb56120c7",
+    "name": "Suscribir",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "3",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 200,
+    "wires": [
+      [
+        "sup_item_Presion",
+        "sup_item_BombaMarcha",
+        "sup_item_Bomba",
+        "sup_item_Alarma"
+      ]
+    ]
+  },
+  {
+    "id": "sup_item_Presion",
+    "type": "OpcUa-Item",
+    "z": "6b41b07fb56120c7",
+    "item": "ns=2;s=Bombeo.Presion",
+    "datatype": "UInt16",
+    "value": "",
+    "name": "Presion",
+    "x": 330,
+    "y": 120,
+    "wires": [
+      [
+        "sup_cliente"
+      ]
+    ]
+  },
+  {
+    "id": "sup_item_BombaMarcha",
+    "type": "OpcUa-Item",
+    "z": "6b41b07fb56120c7",
+    "item": "ns=2;s=Bombeo.BombaMarcha",
+    "datatype": "Boolean",
+    "value": "",
+    "name": "BombaMarcha",
+    "x": 330,
+    "y": 180,
+    "wires": [
+      [
+        "sup_cliente"
+      ]
+    ]
+  },
+  {
+    "id": "sup_item_Bomba",
+    "type": "OpcUa-Item",
+    "z": "6b41b07fb56120c7",
+    "item": "ns=2;s=Bombeo.Bomba",
+    "datatype": "Boolean",
+    "value": "",
+    "name": "Bomba",
+    "x": 330,
+    "y": 240,
+    "wires": [
+      [
+        "sup_cliente"
+      ]
+    ]
+  },
+  {
+    "id": "sup_item_Alarma",
+    "type": "OpcUa-Item",
+    "z": "6b41b07fb56120c7",
+    "item": "ns=2;s=Bombeo.Alarma",
+    "datatype": "Boolean",
+    "value": "",
+    "name": "Alarma",
+    "x": 330,
+    "y": 300,
+    "wires": [
+      [
+        "sup_cliente"
+      ]
+    ]
+  },
+  {
+    "id": "sup_cliente",
+    "type": "OpcUa-Client",
+    "z": "6b41b07fb56120c7",
+    "endpoint": "cfg_opcua_bombeo",
+    "action": "subscribe",
+    "deadbandtype": "a",
+    "deadbandvalue": 1,
+    "time": "500",
+    "timeUnit": "ms",
+    "certificate": "n",
+    "localfile": "",
+    "localkeyfile": "",
+    "securitymode": "None",
+    "securitypolicy": "None",
+    "useTransport": false,
+    "maxChunkCount": 1,
+    "maxMessageSize": 8192,
+    "receiveBufferSize": 8192,
+    "sendBufferSize": 8192,
+    "setstatusandtime": false,
+    "keepsessionalive": true,
+    "name": "Suscripción Bombeo",
+    "x": 540,
+    "y": 200,
+    "wires": [
+      [
+        "sup_topico",
+        "sup_lo_r1"
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "id": "sup_topico",
+    "type": "function",
+    "z": "6b41b07fb56120c7",
+    "name": "Tópico planta/bombeo",
+    "func": "const destino = {\n    \"ns=2;s=Bombeo.Presion\": \"presion\",\n    \"ns=2;s=Bombeo.BombaMarcha\": \"bomba\",\n    \"ns=2;s=Bombeo.Bomba\": \"orden\",\n    \"ns=2;s=Bombeo.Alarma\": \"alarma\"\n};\nconst t = destino[msg.topic];\nif (!t) return null;   // p. ej. el aviso subscriptionId del cliente\nreturn { topic: \"planta/bombeo/\" + t, payload: msg.payload, retain: true, qos: 0 };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 760,
+    "y": 200,
+    "wires": [
+      [
+        "sup_mqtt",
+        "sup_debug"
+      ]
+    ]
+  },
+  {
+    "id": "sup_mqtt",
+    "type": "mqtt out",
+    "z": "6b41b07fb56120c7",
+    "name": "mqtt planta/bombeo",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "cfg_mqtt_banco",
+    "x": 1000,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "sup_debug",
+    "type": "debug",
+    "z": "6b41b07fb56120c7",
+    "name": "ver",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 990,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "sup_lora_nota",
+    "type": "comment",
+    "z": "6b41b07fb56120c7",
+    "name": "Camino del tanque: LoRaWAN -> ChirpStack -> MQTT planta/lorawan/",
+    "info": "Práctica LoRaWAN, Parte V (Pasos 14 a 16). Función del curso sin cambios.",
+    "x": 300,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "sup_lora_in",
+    "type": "mqtt in",
+    "z": "6b41b07fb56120c7",
+    "name": "ascendente ChirpStack",
+    "topic": "application/+/device/+/event/up",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "cfg_mqtt_banco",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 440,
+    "wires": [
+      [
+        "sup_lora_fn",
+        "sup_r2_switch"
+      ]
+    ]
+  },
+  {
+    "id": "sup_lora_fn",
+    "type": "function",
+    "z": "6b41b07fb56120c7",
+    "name": "L10.6 a planta/lorawan",
+    "func": "// Practica L10 - Listado L10.6: nodo function de Node-RED detras de un \"mqtt in\" (salida:\n// objeto JSON) suscrito a  application/+/device/+/event/up  en el broker del laboratorio,\n// 192.168.1.50. Con UNA salida hay que devolver [[m1, m2, m3, m4]] (los cuatro, en\n// secuencia, por la misma salida) hacia un \"mqtt out\" sin tema fijo; el [m1, ..., m4] del\n// listado de la guia reparte un mensaje por salida y exige configurar 4 salidas.\n// Salida: los mismos topicos que ya consume el tablero de L9, mas la calidad del enlace.\nlet up = msg.payload;\nlet d = up.uplink_message ? up.uplink_message.decoded_payload    // TTS\n                          : up.object;                           // ChirpStack\nif (!d) { return null; }\nlet meta = up.uplink_message ? up.uplink_message.rx_metadata[0] : up.rxInfo[0];\n\nreturn [[\n  { topic: \"planta/lorawan/temperatura\", payload: d.temperatura },\n  { topic: \"planta/lorawan/nivel\", payload: d.nivel },\n  { topic: \"planta/lorawan/alarma\",\n    payload: (d.alarma_temp || d.alarma_nivel) ? 1 : 0 },\n  { topic: \"planta/lorawan/calidad\",\n    payload: { rssi: meta.rssi, snr: meta.snr, medio: \"LoRaWAN\", ts_nodo: d.ts_iso } }\n]];\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 520,
+    "y": 440,
+    "wires": [
+      [
+        "sup_lora_out"
+      ]
+    ]
+  },
+  {
+    "id": "sup_lora_out",
+    "type": "mqtt out",
+    "z": "6b41b07fb56120c7",
+    "name": "mqtt planta/lorawan",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "cfg_mqtt_banco",
+    "x": 800,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "tb_nota",
+    "type": "comment",
+    "z": "6b41b07fb56120c7",
+    "name": "Tablero (Dashboard 2.0): http://localhost:1890/dashboard/planta",
+    "info": "",
+    "x": 300,
+    "y": 540,
+    "wires": []
+  },
+  {
+    "id": "tb_in_b",
+    "type": "mqtt in",
+    "z": "6b41b07fb56120c7",
+    "name": "planta/bombeo/+",
+    "topic": "planta/bombeo/+",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "cfg_mqtt_banco",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 640,
+    "wires": [
+      [
+        "tb_fn_b"
+      ]
+    ]
+  },
+  {
+    "id": "tb_fn_b",
+    "type": "function",
+    "z": "6b41b07fb56120c7",
+    "name": "datos de Bombeo",
+    "func": "const d = new Date();\nconst p = n => String(n).padStart(2, \"0\");\nconst hora = p(d.getHours()) + \":\" + p(d.getMinutes()) + \":\" + p(d.getSeconds())\n    + (msg.retain ? \" (guardado en el broker)\" : \"\");\nconst t = msg.topic.split(\"/\").pop();\nif (t === \"presion\") {\n    const bar = Math.round(Number(msg.payload) * 100 / 1023) / 10;   // 0-1023 = 0-10 bar\n    return [{ payload: bar }, null, null, { payload: hora }];\n}\nif (t === \"bomba\") return [null, { payload: msg.payload === \"true\" ? \"EN MARCHA\" : \"parada\" }, null, { payload: hora }];\nif (t === \"alarma\") return [null, null, { payload: msg.payload === \"true\" ? \"ACTIVA\" : \"normal\" }, { payload: hora }];\nreturn null;   // planta/bombeo/orden no se muestra",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 640,
+    "wires": [
+      [
+        "tb_presion"
+      ],
+      [
+        "tb_bomba"
+      ],
+      [
+        "tb_alarma_b"
+      ],
+      [
+        "tb_hora_b"
+      ]
+    ]
+  },
+  {
+    "id": "tb_presion",
+    "type": "ui-gauge",
+    "z": "6b41b07fb56120c7",
+    "name": "Presión",
+    "group": "ui_g_bombeo",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "4",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Presión",
+    "units": "bar",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#5cd65c"
+      },
+      {
+        "from": "7",
+        "color": "#ffc800"
+      },
+      {
+        "from": "8",
+        "color": "#ea5353"
+      }
+    ],
+    "min": 0,
+    "max": 10,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 660,
+    "y": 580,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tb_bomba",
+    "type": "ui-text",
+    "z": "6b41b07fb56120c7",
+    "group": "ui_g_bombeo",
+    "order": 2,
+    "width": "4",
+    "height": "1",
+    "name": "Bomba",
+    "label": "Bomba",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 660,
+    "y": 620,
+    "wires": []
+  },
+  {
+    "id": "tb_alarma_b",
+    "type": "ui-text",
+    "z": "6b41b07fb56120c7",
+    "group": "ui_g_bombeo",
+    "order": 3,
+    "width": "4",
+    "height": "1",
+    "name": "Alarma de presión",
+    "label": "Alarma de presión",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 660,
+    "y": 660,
+    "wires": []
+  },
+  {
+    "id": "tb_hora_b",
+    "type": "ui-text",
+    "z": "6b41b07fb56120c7",
+    "group": "ui_g_bombeo",
+    "order": 6,
+    "width": "4",
+    "height": "1",
+    "name": "Última actualización",
+    "label": "Última actualización",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 660,
+    "y": 700,
+    "wires": []
+  },
+  {
+    "id": "tb_estado",
+    "type": "status",
+    "z": "6b41b07fb56120c7",
+    "name": "estado del cliente OPC UA",
+    "scope": [
+      "sup_cliente"
+    ],
+    "x": 170,
+    "y": 740,
+    "wires": [
+      [
+        "tb_fn_opc"
+      ]
+    ]
+  },
+  {
+    "id": "tb_fn_opc",
+    "type": "function",
+    "z": "6b41b07fb56120c7",
+    "name": "conexión OPC UA",
+    "func": "const s = (msg.status && msg.status.text) || \"\";\nconst ok = /subscri|keepalive|session active|^connected|re-established/i.test(s)\n    && !/reconnect|disconnect|closed|terminated|no session|error/i.test(s);\nreturn { payload: (ok ? \"Conectado\" : \"SIN CONEXION\") + \" (\" + s + \")\" };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 740,
+    "wires": [
+      [
+        "tb_opc"
+      ]
+    ]
+  },
+  {
+    "id": "tb_opc",
+    "type": "ui-text",
+    "z": "6b41b07fb56120c7",
+    "group": "ui_g_bombeo",
+    "order": 4,
+    "width": "4",
+    "height": "1",
+    "name": "Conexión OPC UA",
+    "label": "Conexión OPC UA",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 660,
+    "y": 740,
+    "wires": []
+  },
+  {
+    "id": "tb_in_t",
+    "type": "mqtt in",
+    "z": "6b41b07fb56120c7",
+    "name": "planta/lorawan/+",
+    "topic": "planta/lorawan/+",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "cfg_mqtt_banco",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 860,
+    "wires": [
+      [
+        "tb_fn_t"
+      ]
+    ]
+  },
+  {
+    "id": "tb_fn_t",
+    "type": "function",
+    "z": "6b41b07fb56120c7",
+    "name": "datos del Tanque",
+    "func": "const d = new Date();\nconst p = n => String(n).padStart(2, \"0\");\nconst hora = p(d.getHours()) + \":\" + p(d.getMinutes()) + \":\" + p(d.getSeconds())\n    + (msg.retain ? \" (guardado en el broker)\" : \"\");\nconst t = msg.topic.split(\"/\").pop();\nconst v = Number(msg.payload);\nif (t === \"temperatura\") { context.set(\"temp\", v); return [{ payload: v }, null, null, { payload: hora }]; }\nif (t === \"nivel\") { context.set(\"nivel\", v); return [null, { payload: v }, null, { payload: hora }]; }\nif (t === \"alarma\") {\n    const temp = context.get(\"temp\"), niv = context.get(\"nivel\");\n    const causas = [];\n    if (temp !== undefined && (temp < 5 || temp > 30)) causas.push(\"temperatura\");\n    if (niv !== undefined && (niv < 20 || niv > 90)) causas.push(\"nivel\");\n    const txt = v === 1 ? \"ACTIVA\" + (causas.length ? \" (\" + causas.join(\" y \") + \")\" : \"\") : \"normal\";\n    return [null, null, { payload: txt }, { payload: hora }];\n}\nreturn null;   // planta/lorawan/calidad no se muestra",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 860,
+    "wires": [
+      [
+        "tb_temp"
+      ],
+      [
+        "tb_nivel"
+      ],
+      [
+        "tb_alarma_t"
+      ],
+      [
+        "tb_hora_t"
+      ]
+    ]
+  },
+  {
+    "id": "tb_temp",
+    "type": "ui-gauge",
+    "z": "6b41b07fb56120c7",
+    "name": "Temperatura",
+    "group": "ui_g_tanque",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "4",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Temperatura",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#4fa3ff"
+      },
+      {
+        "from": "5",
+        "color": "#5cd65c"
+      },
+      {
+        "from": "30",
+        "color": "#ea5353"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 660,
+    "y": 800,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tb_nivel",
+    "type": "ui-gauge",
+    "z": "6b41b07fb56120c7",
+    "name": "Nivel",
+    "group": "ui_g_tanque",
+    "order": 2,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "4",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Nivel",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#ea5353"
+      },
+      {
+        "from": "20",
+        "color": "#5cd65c"
+      },
+      {
+        "from": "90",
+        "color": "#ea5353"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 660,
+    "y": 840,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tb_alarma_t",
+    "type": "ui-text",
+    "z": "6b41b07fb56120c7",
+    "group": "ui_g_tanque",
+    "order": 3,
+    "width": "4",
+    "height": "1",
+    "name": "Alarma del tanque",
+    "label": "Alarma del tanque",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 660,
+    "y": 880,
+    "wires": []
+  },
+  {
+    "id": "tb_hora_t",
+    "type": "ui-text",
+    "z": "6b41b07fb56120c7",
+    "group": "ui_g_tanque",
+    "order": 4,
+    "width": "4",
+    "height": "1",
+    "name": "Última actualización",
+    "label": "Última actualización",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 660,
+    "y": 920,
+    "wires": []
+  },
+  {
+    "id": "tb_erp_ini",
+    "type": "inject",
+    "z": "6b41b07fb56120c7",
+    "name": "texto inicial ERP",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "0.1",
+    "topic": "",
+    "payload": "Sin solicitudes todavía",
+    "payloadType": "str",
+    "x": 170,
+    "y": 980,
+    "wires": [
+      [
+        "tb_erp"
+      ]
+    ]
+  },
+  {
+    "id": "tb_in_e",
+    "type": "mqtt in",
+    "z": "6b41b07fb56120c7",
+    "name": "planta/erp/solicitud",
+    "topic": "planta/erp/solicitud",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "cfg_mqtt_banco",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 1020,
+    "wires": [
+      [
+        "tb_fn_erp"
+      ]
+    ]
+  },
+  {
+    "id": "tb_erp",
+    "type": "ui-text",
+    "z": "6b41b07fb56120c7",
+    "group": "ui_g_erp",
+    "order": 1,
+    "width": "4",
+    "height": "2",
+    "name": "Última solicitud",
+    "label": "Última solicitud",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 660,
+    "y": 1000,
+    "wires": []
+  },
+  {
+    "id": "sup_lo_r1",
+    "type": "link out",
+    "z": "6b41b07fb56120c7",
+    "x": 690,
+    "y": 260,
+    "name": "a Gestión (R1)",
+    "mode": "link",
+    "links": [
+      "ges_li_r1"
+    ],
+    "wires": []
+  },
+  {
+    "id": "sup_r2_switch",
+    "type": "switch",
+    "z": "6b41b07fb56120c7",
+    "x": 480,
+    "y": 510,
+    "name": "R2 · ¿alarma_temp?",
+    "property": "payload.object.alarma_temp",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "true"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "wires": [
+      [
+        "sup_lo_r2"
+      ]
+    ]
+  },
+  {
+    "id": "sup_lo_r2",
+    "type": "link out",
+    "z": "6b41b07fb56120c7",
+    "x": 670,
+    "y": 510,
+    "name": "a Gestión (R2)",
+    "mode": "link",
+    "links": [
+      "ges_li_r2"
+    ],
+    "wires": []
+  },
+  {
+    "id": "tb_fn_erp",
+    "type": "function",
+    "z": "6b41b07fb56120c7",
+    "x": 420,
+    "y": 1020,
+    "name": "texto ERP",
+    "func": "let s;\ntry { s = JSON.parse(msg.payload); } catch (e) { return msg; }   // texto inicial\nmsg.payload = \"#\" + s.id + \" · \" + s.motivo + \" · \" + s.hora;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "tb_erp"
+      ]
+    ]
+  },
+  {
+    "id": "tb_plc_nota",
+    "type": "comment",
+    "z": "6b41b07fb56120c7",
+    "name": "Aviso de fallo: ¿la pasarela llega al PLC? (GET /api/estado cada 2 s)",
+    "info": "",
+    "x": 300,
+    "y": 1080,
+    "wires": []
+  },
+  {
+    "id": "tb_plc_inj",
+    "type": "inject",
+    "z": "6b41b07fb56120c7",
+    "name": "cada 2 s",
+    "props": [
+      {
+        "p": "requestTimeout",
+        "v": "3000",
+        "vt": "num"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "3",
+    "topic": "",
+    "x": 150,
+    "y": 1140,
+    "wires": [
+      [
+        "tb_plc_http"
+      ]
+    ]
+  },
+  {
+    "id": "tb_plc_http",
+    "type": "http request",
+    "z": "6b41b07fb56120c7",
+    "name": "estado de la pasarela",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://192.168.1.64:8096/api/estado",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 380,
+    "y": 1140,
+    "wires": [
+      [
+        "tb_plc_fn"
+      ]
+    ]
+  },
+  {
+    "id": "tb_plc_fn",
+    "type": "function",
+    "z": "6b41b07fb56120c7",
+    "name": "¿responde el PLC?",
+    "func": "// Enlace pasarela -> PLC. La suscripción OPC UA solo avisa cuando el valor cambia y la pasarela\n// no marca las variables como \"Bad\", así que se le pregunta a ella por su campo \"plc\".\nconst p = msg.payload;\nif (msg.statusCode === 200 && p && p.plc === true) {\n    flow.set(\"plc_caido\", null);\n    return { payload: \"responde\", ui_update: { class: \"\" } };\n}\nlet desde = flow.get(\"plc_caido\");\nif (!desde) {\n    const d = new Date();\n    const n = x => String(x).padStart(2, \"0\");\n    desde = n(d.getHours()) + \":\" + n(d.getMinutes()) + \":\" + n(d.getSeconds());\n    flow.set(\"plc_caido\", desde);\n}\nconst quien = msg.statusCode === 200 ? \"SIN RESPUESTA\" : \"PASARELA CAÍDA\";\nreturn { payload: \"⚠ \" + quien + \" desde \" + desde,\n         ui_update: { class: \"text-error font-weight-bold\" } };",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 590,
+    "y": 1140,
+    "wires": [
+      [
+        "tb_plc"
+      ]
+    ]
+  },
+  {
+    "id": "tb_plc",
+    "type": "ui-text",
+    "z": "6b41b07fb56120c7",
+    "group": "ui_g_bombeo",
+    "order": 5,
+    "width": "4",
+    "height": "1",
+    "name": "Enlace con el PLC",
+    "label": "Enlace con el PLC",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 800,
+    "y": 1140,
+    "wires": []
+  }
+]

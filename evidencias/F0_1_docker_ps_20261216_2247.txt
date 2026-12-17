@@ -1,0 +1,14 @@
+# F0 · Paso 1 · docker ps del 16-12-2026 22:47:58 (hora de Ecuador)
+NAMES              STATUS
+tab-panel          Up About a minute
+tab-web            Up About a minute
+tab-puerta         Up About a minute
+tab-broker         Up About a minute
+tab2-esp32plc      Up About a minute
+tab-atacante       Up About a minute
+tab-editor         Up About a minute
+tab1-esp32plc      Up About a minute
+tab-pasarela       Up About a minute
+tab1-controllino   Up About a minute
+tab-lora           Up About a minute
+tab2-controllino   Up About a minute

@@ -1,0 +1,12 @@
+# F1 · Paso 7 · 16-12-2026 23:31:07 (hora de Ecuador)
+Cargado desde el portal: ESP32 PLC 2 > Subir un programa .ino > plc_bombeo_t2.ino
+
+## Monitor serie (arranque; horas del equipo en UTC)
+04:30:21 t2.esp32plc encendido
+04:30:21 corriendo plc_bombeo_t2.ino
+04:30:21 MAC de:ad:be:ef:fe:14 en la interfaz del banco (192.168.1.20)
+04:30:21 Ethernet pide IP 192.168.1.20 con MAC de:ad:be:ef:fe:14
+04:30:21 Serial: Servidor Modbus TCP en 192.168.1.20
+
+## docker logs l13-opcua tras reiniciar (ultima linea)
+Servidor OPC UA en opc.tcp://0.0.0.0:4841/banco/ con 2 variables

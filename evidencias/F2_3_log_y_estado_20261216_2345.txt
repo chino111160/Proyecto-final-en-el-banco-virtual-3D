@@ -1,0 +1,7 @@
+# F2 · Paso 10 · 16-12-2026 23:45:36 (hora de Ecuador)
+
+## docker logs l13-opcua (ultima linea tras docker restart)
+Servidor OPC UA en opc.tcp://0.0.0.0:4841/banco/ con 5 variables
+
+## curl http://192.168.1.64:8096/api/estado
+{"ok": true, "plc": true, "sesiones_max": 0, "suscripciones_max": 0, "escrituras": 0, "rechazadas": 0, "nodos": [{"nombre": "Presion", "nodeid": "s=Bombeo.Presion", "tipo": "UInt16"}, {"nombre": "BombaMarcha", "nodeid": "s=Bombeo.BombaMarcha", "tipo": "Boolean"}, {"nombre": "Bomba", "nodeid": "s=Bombeo.Bomba", "tipo": "Boolean"}, {"nombre": "Alarma", "nodeid": "s=Bombeo.Alarma", "tipo": "Boolean"}, {"nombre": "Remote", "nodeid": "s=Bombeo.Remote", "tipo": "Boolean"}]}

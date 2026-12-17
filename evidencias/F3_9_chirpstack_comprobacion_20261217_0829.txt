@@ -1,0 +1,11 @@
+F3 - Paso 16 - Configuracion de ChirpStack conservada (comprobada el 17-12-2026, hora de Ecuador)
+No hizo falta repetirla: se creo durante el Paso 15.
+Pasarela    : pasarela-banco, A84041FFFE1F7603, us915_1, en linea
+Perfil      : us915-fsb2-banco, US915 us915_1, LoRaWAN 1.0.4, RP002-1.0.3, OTAA, codec JavaScript
+Aplicacion  : banco-l10
+Dispositivo : efrain-alvarado, DevEUI 0004A30B001F7A01 (AppKey no se muestra)
+Base de datos en el volumen l10_postgresqldata.
+
+Guia L10, Paso 10 - lo decodificado coincide con lo que el nodo imprime antes de enviar:
+  monitor serie 08:28:29 : TEMP 197  NIV 1000  ALM_T 0  ALM_N 1  TS 1797514109
+  decodificado (FCnt 8)  : temperatura 19.7  nivel 100.0  alarma_temp false  alarma_nivel true  ts_nodo 1797514109

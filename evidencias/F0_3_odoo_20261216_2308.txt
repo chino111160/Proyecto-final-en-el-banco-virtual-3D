@@ -1,0 +1,16 @@
+# F0 · Paso 3 · 16-12-2026 23:08:39 (hora de Ecuador)
+Comando, en tablero/run/pc/L11:  docker compose -p l11 up -d odoo   (ejecutado a las 23:08:18)
+
+## docker ps (l10 y l11)
+NAMES                STATUS
+l11-odoo             Up 18 seconds
+l11-odoo-db          Up 19 seconds
+l10-chirpstack       Up 10 minutes
+l10-postgres         Up 10 minutes
+l10-redis            Up 10 minutes
+l10-gateway-bridge   Up 10 minutes
+
+## Odoo
+http://localhost:8069/web/login -> HTTP 200
+Base de datos: banco
+l11-mes: no se levanto

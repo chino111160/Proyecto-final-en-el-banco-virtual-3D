@@ -1,0 +1,20 @@
+# F0 · Paso 4 y punto de verificación · 16-12-2026 23:16:24 (hora de Ecuador)
+Cambio en tablero/run/pc/L13/docker-compose.yml:  OPCUA_PLC "192.168.1.10:502" -> "192.168.1.20:502"
+Comando:  docker compose -p l13 up -d   (23:15:37)
+
+## docker ps (los siete contenedores del proyecto)
+NAMES                STATUS
+l13-opcua            Up 47 seconds
+l11-odoo             Up 8 minutes
+l11-odoo-db          Up 8 minutes
+l10-chirpstack       Up 18 minutes
+l10-postgres         Up 18 minutes
+l10-redis            Up 18 minutes
+l10-gateway-bridge   Up 18 minutes
+
+## docker logs l13-opcua
+Servidor OPC UA en opc.tcp://0.0.0.0:4841/banco/ con 2 variables
+(los avisos de conexion fallida a 192.168.1.20 son esperados: el tablero 2 aun no tiene cables ni programa)
+
+## Odoo
+http://localhost:8069/web/login -> HTTP 200

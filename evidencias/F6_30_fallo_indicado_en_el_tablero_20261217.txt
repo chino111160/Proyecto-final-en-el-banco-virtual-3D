@@ -1,0 +1,24 @@
+Fase 6 · Paso 35 · El tablero indica el fallo provocado · 17-12-2026
+
+Por que se anadio
+  La hoja de verificacion (Tabla PV.10, F6) pide "fallo provocado indicado en el
+  tablero". En el Paso 33 el tablero no lo indicaba.
+
+Que se anadio (pestana Supervision de Node-RED)
+  Cada 2 s: GET http://192.168.1.64:8096/api/estado (estado de la pasarela).
+  Si "plc" es true:  "Enlace con el PLC: responde".
+  Si "plc" es false: en rojo, "SIN RESPUESTA desde HH:MM:SS".
+  Si la pasarela no contesta: "PASARELA CAIDA desde HH:MM:SS" (no probado).
+  Node-RED sigue leyendo los datos por OPC UA; esto solo consulta el enlace.
+
+Repeticion del fallo (presion 65 % = 665, bomba parada, R2 desactivada durante
+las recargas del 3D)
+  ~12:42:10  cable fuera
+   12:42:19  el tablero muestra "SIN RESPUESTA desde 12:42:19"
+   ~12:44:45 cable repuesto
+   despues   el tablero vuelve a "responde"
+
+  Sin cable, el tanque siguio actualizandose (12:42:57) y la presion quedo en
+  6,5 bar, ya marcada como dudosa por el aviso.
+
+Capturas: F6_28 (sin cable) y F6_29 (repuesto).

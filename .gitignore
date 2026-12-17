@@ -1,0 +1,22 @@
+# Claves OTAA: nunca se versionan
+credenciales.h
+
+# Archivos temporales de Word y documento personal
+~$*
+~WRL*.tmp
+*.docx
+
+# Restos de compilacion de LaTeX
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Notas de trabajo (no las piden los entregables)
+REANUDAR.md
+PV4_*
+PV5_*
+PV6_*
+PV7_*

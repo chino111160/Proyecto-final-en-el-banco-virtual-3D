@@ -1,0 +1,8 @@
+F5 - Paso 28 - Antirrepeticion (17-12-2026)
+Antes de create: execute_kw search_count sobre maintenance.request con dominio
+  [('equipment_id','=',N), ('stage_id.done','=',False)]
+Resultado > 0 -> no se crea (salida 2 de '¿hay una abierta?'). Si Odoo da error, tampoco se crea.
+
+Prueba: con la solicitud 1 abierta en B-101 se disparo de nuevo el inject.
+  Respuesta: {creada: false, equipment_id: 1, abiertas: 1}. En Odoo sigue habiendo 1 solicitud.
+Falta comprobar la rama 'sin abiertas -> crea' con este flujo: se vera en el ensayo (Paso 30).

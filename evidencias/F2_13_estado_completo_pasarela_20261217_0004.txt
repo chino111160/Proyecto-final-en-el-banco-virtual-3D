@@ -1,0 +1,4 @@
+# F2 · Paso 13 y punto de verificacion · 17-12-2026 00:04:56 (hora de Ecuador)
+
+## curl http://192.168.1.64:8096/api/estado (estado completo)
+{"ok": true, "plc": true, "sesiones_max": 1, "suscripciones_max": 2, "escrituras": 2, "rechazadas": 1, "nodos": [{"nombre": "Presion", "nodeid": "s=Bombeo.Presion", "tipo": "UInt16"}, {"nombre": "BombaMarcha", "nodeid": "s=Bombeo.BombaMarcha", "tipo": "Boolean"}, {"nombre": "Bomba", "nodeid": "s=Bombeo.Bomba", "tipo": "Boolean"}, {"nombre": "Alarma", "nodeid": "s=Bombeo.Alarma", "tipo": "Boolean"}, {"nombre": "Remote", "nodeid": "s=Bombeo.Remote", "tipo": "Boolean"}]}

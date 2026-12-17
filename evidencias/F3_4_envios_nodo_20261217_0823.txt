@@ -1,0 +1,14 @@
+F3 - Paso 15 - Envios del nodo del tablero 1 (17-12-2026, horas de Ecuador = UTC-5)
+Programas: controllino_esclavo_l10.ino (Controllino 1) y esp32plc_l10_nodo.ino (ESP32 PLC 1)
+Periodo de envio declarado: 60 s.  Data rate: DR1 (SF9, 125 kHz).  US915 sub-banda 2.  OTAA.
+DevEUI 0004A30B001F7A01.  Aplicacion banco-l10, dispositivo efrain-alvarado.
+
+hora      FCnt  DR  temperatura  nivel  alarma_temp  alarma_nivel  RSSI  SNR
+08:20:29     0   1         19.7  100.0        False          True   -19  10.0
+08:21:29     1   1         19.7  100.0        False          True   -22  9.9
+08:22:29     2   1         19.7  100.0        False          True   -27  9.2
+
+Incidencia y ajuste: en la primera carga (DR0) solo llego la primera subida; las siguientes dieron
+'Envio FALLIDO'. En DR0 caben 11 B y las respuestas MAC pendientes no dejan sitio a los 9 B (caso
+descrito en el enunciado de la L10). Se anadio lora.setDR(1) tras la union y se recargo el nodo.
+Al cargar el esclavo se perdio el puente de A1 (leia 0); se volvio a poner y lee 1023.

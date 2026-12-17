@@ -1,0 +1,28 @@
+# F0 · Paso 2 · 16-12-2026 22:58:37 (hora de Ecuador)
+Preparado en este orden: L13 (22:52), L11 (22:53), L10 (22:57). La de L10 fue la última.
+
+## docker ps
+NAMES                STATUS
+l10-chirpstack       Up 31 seconds
+l10-postgres         Up 35 seconds
+l10-redis            Up 35 seconds
+l10-gateway-bridge   Up 35 seconds
+tab-panel            Up 11 minutes
+tab-web              Up 11 minutes
+tab-puerta           Up 11 minutes
+tab-broker           Up 11 minutes
+tab2-esp32plc        Up 11 minutes
+tab-atacante         Up 11 minutes
+tab-editor           Up 11 minutes
+tab1-esp32plc        Up 5 minutes
+tab-pasarela         Up 11 minutes
+tab1-controllino     Up 11 minutes
+tab-lora             Up 11 minutes
+tab2-controllino     Up 11 minutes
+
+## Cableado que dejó L10 (run/cableado.json)
+t1.controllino.485A <-> t1.esp32plc.485A
+t1.controllino.485B <-> t1.esp32plc.485B
+t1.controllino.usb <-> pc.usb1
+t1.esp32plc.usb <-> pc.usb2
+lora.eth <-> t1.switch.p4

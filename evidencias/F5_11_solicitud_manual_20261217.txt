@@ -1,0 +1,8 @@
+F5 - Paso 27 - Solicitud creada a mano (17-12-2026)
+inject 'prueba manual B-101' -> cuerpo (object / execute_kw / maintenance.request / create) -> http -> lectura.
+Campos enviados: name, equipment_id=1, maintenance_type='corrective', priority='3', description.
+Respuesta: result = 1 (solicitud creada).
+En Odoo: etapa 'Nueva solicitud', equipo B-101, correctivo, 3 estrellas, texto igual al enviado.
+
+PENDIENTE antes del ensayo (Paso 30): cerrar esta solicitud 1 (arrastrarla a 'Reparado').
+Si queda abierta, la antirrepeticion impedira que la primera alarma de B-101 cree la suya.

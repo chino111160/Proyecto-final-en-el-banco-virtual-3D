@@ -1,0 +1,10 @@
+F4 - Paso 22 - Tablero unico con Dashboard 2.0 (1.36.1): http://localhost:1890/dashboard/planta
+Grupos: Bombeo (presion en bar, bomba, alarma, conexion OPC UA, hora), Tanque (temperatura, nivel,
+alarma, hora) y ERP (ultima solicitud; vacio hasta que exista planta/erp/solicitud).
+El tablero lee del broker: planta/bombeo/+, planta/lorawan/+ y planta/erp/solicitud.
+La hora de cada grupo es la de llegada del ultimo dato. 'guardado en el broker' = valor retenido al conectar.
+
+Pruebas (17-12-2026, hora de Ecuador):
+  T2 50 % -> 60 %  : presion 5.0 -> 6.0 bar a las 09:30:43
+  Pasarela OPC UA en pausa (docker pause, 09:31:24-09:32:19): 'SIN CONEXION (reconnect)'
+  Al reanudar      : 'Conectado (keepalive)' y presion 5.0 bar a las 09:32:34
